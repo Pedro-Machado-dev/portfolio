@@ -22,7 +22,6 @@ type SkillCategory = {
 type LanguageSkill = {
   name: string
   levelLabel: string
-  level: number
 }
 
 type SkillsContent = {
@@ -71,9 +70,9 @@ const skillsText: Record<Language, SkillsContent> = {
       },
     ],
     languages: [
-      { name: 'Portuguese', levelLabel: 'Native', level: 100 },
-      { name: 'English', levelLabel: 'Advanced', level: 90 },
-      { name: 'Spanish', levelLabel: 'Intermediate', level: 60 },
+      { name: 'Portuguese', levelLabel: 'Native' },
+      { name: 'English', levelLabel: 'Advanced' },
+      { name: 'Spanish', levelLabel: 'Intermediate' },
     ],
   },
   pt: {
@@ -113,9 +112,9 @@ const skillsText: Record<Language, SkillsContent> = {
       },
     ],
     languages: [
-      { name: 'Português', levelLabel: 'Nativo', level: 100 },
-      { name: 'Inglês', levelLabel: 'Avançado', level: 90 },
-      { name: 'Espanhol', levelLabel: 'Intermediário', level: 60 },
+      { name: 'Português', levelLabel: 'Nativo' },
+      { name: 'Inglês', levelLabel: 'Avançado' },
+      { name: 'Espanhol', levelLabel: 'Intermediário' },
     ],
   },
 }
@@ -124,7 +123,7 @@ function Skills({ language }: SkillsProps) {
   const text = skillsText[language]
 
   return (
-    <section id="education" className="skills section">
+    <section id="skills" className="skills section">
       <p className="section-tag">{text.tag}</p>
 
       <h2 className="section-title">{text.title}</h2>
@@ -159,22 +158,14 @@ function Skills({ language }: SkillsProps) {
             <h3>{text.languagesTitle}</h3>
           </div>
 
-          <div className="skill-languages">
+          <ul className="skill-languages">
             {text.languages.map((lang) => (
-              <div className="skill-language" key={lang.name}>
-                <div className="skill-language-top">
-                  <span className="skill-language-name">{lang.name}</span>
-                  <span className="skill-language-level">{lang.levelLabel}</span>
-                </div>
-                <div className="skill-language-bar">
-                  <div
-                    className="skill-language-fill"
-                    style={{ width: `${lang.level}%` }}
-                  />
-                </div>
-              </div>
+              <li className="skill-language" key={lang.name}>
+                <span className="skill-language-name">{lang.name}</span>
+                <span className="skill-language-level">{lang.levelLabel}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

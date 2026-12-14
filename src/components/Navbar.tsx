@@ -13,7 +13,7 @@ const navbarText = {
     about: 'About',
     journey: 'Journey',
     projects: 'Projects',
-    education: 'Education',
+    skills: 'Skills',
     contact: 'Contact',
     button: 'PT',
   },
@@ -23,7 +23,7 @@ const navbarText = {
     about: 'Sobre',
     journey: 'Trajetória',
     projects: 'Projetos',
-    education: 'Formação',
+    skills: 'Habilidades',
     contact: 'Contato',
     button: 'EN',
   },
@@ -43,7 +43,7 @@ function Navbar({ language, toggleLanguage }: NavbarProps) {
         <a href="#about">{text.about}</a>
         <a href="#journey">{text.journey}</a>
         <a href="#projects">{text.projects}</a>
-        <a href="#skills">{text.education}</a>
+        <a href="#skills">{text.skills}</a>
         <a href="#contact">{text.contact}</a>
       </nav>
 

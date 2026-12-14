@@ -131,23 +131,26 @@ function Contact({ language }: ContactProps) {
         </div>
 
         <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
+          <label htmlFor="contact-name">{text.name}</label>
           <input
+            id="contact-name"
             type="text"
             name="from_name"
-            placeholder={text.name}
             required
           />
 
+          <label htmlFor="contact-email">{text.email}</label>
           <input
+            id="contact-email"
             type="email"
             name="from_email"
-            placeholder={text.email}
             required
           />
 
+          <label htmlFor="contact-message">{text.message}</label>
           <textarea
+            id="contact-message"
             name="message"
-            placeholder={text.message}
             rows={7}
             required
           />
@@ -157,11 +160,15 @@ function Contact({ language }: ContactProps) {
           </button>
 
           {status === 'success' && (
-            <p className="form-message success">{text.success}</p>
+            <p className="form-message success" aria-live="polite">
+              {text.success}
+            </p>
           )}
 
           {status === 'error' && (
-            <p className="form-message error">{text.error}</p>
+            <p className="form-message error" role="alert">
+              {text.error}
+            </p>
           )}
         </form>
       </div>
